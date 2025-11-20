@@ -1,0 +1,26 @@
+[project]
+name = "alla-bolag-python-mcp"
+version = "1.0.0"
+description = "MCP server for Alla Bolag (Swedish company registry) with enhanced search capabilities"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=2.10.1",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+]
+
+[project.scripts]
+alla-bolag-mcp = "alla_bolag_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+alla_bolag_mcp = ["py.typed"]
+

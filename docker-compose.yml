@@ -1,0 +1,27 @@
+services:
+  alla-bolag-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: alla-bolag-mcp
+    ports:
+      - "8003:8003"
+    environment:
+      - FASTMCP_HOST=0.0.0.0
+      - FASTMCP_PORT=8003
+      - FASTMCP_PATH=/sse
+    volumes:
+      # Mount source code so changes are reflected without rebuild
+      # PYTHONPATH is set to /app/src in Dockerfile
+      - ./src:/app/src:ro
+      # Mount as read-write if you need to write logs or cache
+      - ./logs:/app/logs
+    working_dir: /app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/sse"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
